@@ -26,6 +26,7 @@ export default function CheckoutPage() {
   const t = (key: string) => getTranslation(language as "en" | "fr" | "ar", key as any)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [selectedWilaya, setSelectedWilaya] = useState<string>("")
+  const [municipality, setMunicipality] = useState("")
   const [paymentMethod, setPaymentMethod] = useState("cod")
   const [promoCode, setPromoCode] = useState("")
   const [promoApplied, setPromoApplied] = useState(false)
@@ -115,6 +116,7 @@ export default function CheckoutPage() {
         fullName: formData.get("fullName"),
         phone: formData.get("phone"),
         wilaya: selectedWilaya,
+        municipality: municipality || formData.get("municipality"),
         guestEmail: formData.get("guestEmail"),
         items,
         subtotal,
@@ -247,6 +249,17 @@ export default function CheckoutPage() {
                         ))}
                       </SelectContent>
                     </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="municipality">{t("checkout.municipality")}</Label>
+                    <Input
+                      id="municipality"
+                      name="municipality"
+                      value={municipality}
+                      onChange={(e) => setMunicipality(e.target.value)}
+                      required
+                      placeholder={language === "ar" ? "اكتب البلدية" : language === "fr" ? "Entrez la municipalité" : "Enter municipality"}
+                    />
                   </div>
                   {selectedWilayaData && (
                     <p className="text-sm text-muted-foreground">

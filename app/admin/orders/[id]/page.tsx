@@ -36,6 +36,7 @@ interface Order {
     lastName: string
     address: string
     city: string
+    municipality: string
     wilaya: string
     phone: string
     email: string
@@ -245,7 +246,9 @@ export default function OrderDetailsPage({ params }: { params: Promise<{ id: str
                 </p>
                 <p className="text-muted-foreground">{order?.shippingAddress?.address}</p>
                 <p className="text-muted-foreground">
-                  {order?.shippingAddress?.city}, {order?.shippingAddress?.wilaya}
+                  {order?.shippingAddress?.municipality || order?.shippingAddress?.city}
+                  {order?.shippingAddress?.municipality && order?.shippingAddress?.city ? ", " : ""}
+                  {order?.shippingAddress?.wilaya}
                 </p>
                 <p className="text-muted-foreground">{order?.shippingAddress?.phone}</p>
                 <p className="text-muted-foreground">{order?.shippingAddress?.email}</p>

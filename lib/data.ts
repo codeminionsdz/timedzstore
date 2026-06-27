@@ -145,6 +145,10 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     .single()
 
   if (error) {
+    // Treat "no rows found" as a normal not-found result to avoid noisy server logs.
+    if ((error as any).code === "PGRST116") {
+      return null
+    }
     console.error("Error fetching product by slug:", error, "slug:", normalizedSlug)
     return null
   }

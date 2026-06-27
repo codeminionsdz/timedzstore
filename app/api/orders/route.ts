@@ -9,6 +9,7 @@ export async function POST(request: NextRequest) {
       phone,
       guestEmail,
       wilaya,
+      municipality,
       items,
       subtotal,
       shipping,
@@ -18,16 +19,17 @@ export async function POST(request: NextRequest) {
       promoCode,
     } = body
 
-    console.log("Order creation request:", { fullName, phone, guestEmail, wilaya, subtotal })
+    console.log("Order creation request:", { fullName, phone, guestEmail, wilaya, municipality, subtotal })
 
     // Validate required fields
-    if (!fullName || !phone || !wilaya || subtotal === undefined) {
-      console.error("Missing required fields:", { fullName, phone, wilaya, subtotal })
+    if (!fullName || !phone || !wilaya || !municipality || subtotal === undefined) {
+      console.error("Missing required fields:", { fullName, phone, wilaya, municipality, subtotal })
       return NextResponse.json(
         { error: `Missing required fields: ${[
           !fullName && "fullName",
           !phone && "phone",
           !wilaya && "wilaya",
+          !municipality && "municipality",
           subtotal === undefined && "subtotal"
         ].filter(Boolean).join(", ")}` },
         { status: 400 }
@@ -54,6 +56,7 @@ export async function POST(request: NextRequest) {
               fullName,
               phone,
               wilaya,
+              municipality,
               promoCode: promoCode || null,
             },
           },

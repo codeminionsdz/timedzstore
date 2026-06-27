@@ -72,6 +72,7 @@ export interface Address {
   email: string
   address: string
   city: string
+  municipality?: string
   wilaya: string
   postalCode: string
 }
